@@ -590,7 +590,7 @@ const priceOf=(it,si)=>it.cols?it.p[si]:it.p;
 const minP=it=>it.cols?Math.min(...it.p.filter(v=>v!=null)):it.p;
 
 /* --- classics --- */
-const CL=[["fish:0","rfish","The one. Battered fish and proper chips.",0],["special:2","rseekh","Seekh kebabs on fresh naan with salad.",0],["grill:6","gfish","Grilled masala fish with peppers and onions.",0],["grill:7","skewers","Lamb, chicken and seekh off the grill.",0],["chicken:4","chicken","10 pieces, 2 chips and a bottle. Sorted.",0],["pizza:19","rpizza","Spicy chicken, keema, sweetcorn, peppers.",1]];
+const CL=[["fish:0","rfish","The one. Battered fish and proper chips.",0],["special:2","rseekh","Seekh kebabs on fresh naan with salad.",0],["grill:6","gfish","Grilled masala fish with peppers and onions.",0],["chicken:4","chicken","10 pieces, 2 chips and a bottle. Sorted.",0],["pizza:19","rpizza","Spicy chicken, keema, sweetcorn, peppers.",1]];
 $("classics").innerHTML=CL.map(([k,img,txt,si])=>{const it=byK(k);return `<div class="cl"><img src="${IMG[img]}" alt="${esc(it.n)}" loading="lazy"><b>${esc(it.n)}</b><small>${txt}</small><div class="row"><span>${money(priceOf(it,si))}${it.cols?` <span style="font-size:12px;color:var(--muted);font-weight:500">${it.cols[si]}</span>`:""}</span><button class="add" type="button" data-k="${k}" data-si="${si}" aria-label="Add ${esc(it.n)}">${ICON.plus}<em hidden></em></button></div></div>`}).join("");
 
 /* --- cart --- */
